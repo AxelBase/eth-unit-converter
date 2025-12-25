@@ -1,0 +1,56 @@
+/* app.css */
+:root {
+    --primary-ochre: #AEA04B;
+    --primary-ochre-light: #c5b86e;
+    --primary-ochre-dark: #8e823b;
+    --bg-light: #fdfcf7;
+    --white: #ffffff;
+    --transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+body {
+    background-color: var(--bg-light);
+    font-family: 'Poppins', 'Segoe UI', Roboto, sans-serif;
+    color: #333;
+    margin: 0;
+    padding-top: 80px; 
+    padding-bottom: 80px; 
+}
+
+.card {
+    border: none;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+    background: white;
+    overflow: hidden;
+    margin-bottom: 2rem;
+}
+
+.card-header-ochre {
+    background-color: var(--primary-ochre);
+    color: white;
+    padding: 1.25rem;
+    font-weight: 600;
+}
+
+.form-control, .form-select {
+    border-radius: 12px;
+    border: 2px solid #eee;
+    padding: 0.75rem;
+    transition: var(--transition);
+}
+
+.form-control:focus {
+    border-color: var(--primary-ochre);
+    box-shadow: 0 0 0 0.25rem rgba(174, 160, 75, 0.25);
+}
+
+.table-ochre thead {
+    background-color: #f9f7f0;
+    border-bottom: 2px solid var(--primary-ochre);
+}
+
+.active-row {
+    background-color: rgba(174, 160, 75, 0.1) !important;
+    border-left: 4px solid var(--primary-ochre);
+}
