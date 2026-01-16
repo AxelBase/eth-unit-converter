@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://axelbase.github.io/eth-unit-converter/sitemap.xml
+Sitemap: https://eth-unit-converter.vercel.app/sitemap.xml

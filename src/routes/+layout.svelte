@@ -1,113 +1,269 @@
 <script lang="ts">
-    import { base } from '$app/paths';
-    import { fly } from 'svelte/transition';
-    import '../app.css';
+  import { base } from '$app/paths';
+  import { fly } from 'svelte/transition';
+  import '../app.css';
 
-    const paypalUsername = 'AxelLab427'; 
-    const donationAmounts = [1, 3, 5, 10];
-    let isDropdownOpen = false;
+  const currentYear = new Date().getFullYear();
+  const bmacUsername = 'axelbase';           // ← change if different
+  const bitcoinAddress = 'bc1q3p0e6vt492m4w4fpz5m2cl4zcfuqqkgaj6myc9';
 
-    function toggleDropdown() { isDropdownOpen = !isDropdownOpen; }
-    function closeDropdown() { isDropdownOpen = false; }
+  let isDropdownOpen = false;
 
-    function clickOutside(node: HTMLElement) {
-        const handleClick = (event: MouseEvent) => {
-            if (node && !node.contains(event.target as Node)) {
-                node.dispatchEvent(new CustomEvent('click_outside'));
-            }
-        };
-        document.addEventListener('click', handleClick, true);
-        return {
-            destroy() { document.removeEventListener('click', handleClick, true); }
-        };
-    }
+  function toggleDropdown() { isDropdownOpen = !isDropdownOpen; }
+  function closeDropdown() { isDropdownOpen = false; }
+
+  function clickOutside(node: HTMLElement) {
+    const handleClick = (event: MouseEvent) => {
+      if (node && !node.contains(event.target as Node)) {
+        node.dispatchEvent(new CustomEvent('click_outside'));
+      }
+    };
+    document.addEventListener('click', handleClick, true);
+    return {
+      destroy() { document.removeEventListener('click', handleClick, true); }
+    };
+  }
 </script>
 
 <header class="custom-navbar shadow-sm">
-    <nav class="container d-flex justify-content-between align-items-center py-2">
-        <div class="d-flex align-items-center gap-3">
-            <a href="{base}/" class="d-flex align-items-center text-decoration-none">
-                <img src="{base}/AxelLab-Logo.ico" alt="Logo" class="brand-logo" />
-                <span class="brand-name ms-2">AxelBase</span>
+  <nav class="container d-flex justify-content-between align-items-center py-2">
+    <div class="d-flex align-items-center gap-3">
+      <a href="{base}/" class="d-flex align-items-center text-decoration-none">
+        <img src="{base}/AxelLab-Logo.ico" alt="Logo" class="brand-logo" />
+        <span class="brand-name ms-2">AxelBase</span>
+      </a>
+
+      <div class="position-relative" use:clickOutside on:click_outside={closeDropdown}>
+        <button
+          class="bmac-button d-flex align-items-center gap-2 px-4 py-2 rounded-pill shadow-sm"
+          on:click={toggleDropdown}
+          aria-label="Support options"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20 8H4V5h16v3m-4-5H8V2h8v1M2 21v-2h20v2H2m16-11H6v6c0 1.38.5 2.63 1.31 3.58L12 19h.36l4.69-2.58c.81-.95 1.31-2.2 1.31-3.58v-6z" />
+          </svg>
+          <span class="fw-semibold">Support AxelBase</span>
+        </button>
+
+        {#if isDropdownOpen}
+          <div class="bmac-dropdown mt-2" transition:fly={{ y: -10, duration: 250 }}>
+            <a
+              href="https://buymeacoffee.com/{bmacUsername}/3"
+              target="_blank"
+              rel="noopener"
+              on:click={closeDropdown}
+            >
+              <span class="amount">$3</span> One Coffee
             </a>
 
-            <div class="position-relative" use:clickOutside on:click_outside={closeDropdown}>
-                <button class="bmac-button" on:click={toggleDropdown}>
-                    <svg class="coffee-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M12.35,22.2L12,22A10,10,0,0,1,2,12V10A2,2,0,0,1,4,8H7.2A5.13,5.13,0,0,1,12,3A5.13,5.13,0,0,1,16.8,8H20A2,2,0,0,1,22,10V12A10,10,0,0,1,12.35,22.2M4,10V12A8,8,0,0,0,12,20A8,8,0,0,0,20,12V10H16.8A5.11,5.11,0,0,1,12.5,5.12A5.15,5.15,0,0,1,7.2,10H4Z" />
-                    </svg>
-                    <span>Donate</span>
-                </button>
+            <a
+              href="https://buymeacoffee.com/{bmacUsername}/5"
+              target="_blank"
+              rel="noopener"
+              on:click={closeDropdown}
+            >
+              <span class="amount">$5</span> Two Coffees
+            </a>
 
-                {#if isDropdownOpen}
-                    <div class="bmac-dropdown" transition:fly={{ y: -10, duration: 250 }}>
-                        <div class="d-flex flex-column gap-1">
-                            {#each donationAmounts as amount}
-                                <a href="https://paypal.me/{paypalUsername}/{amount}" 
-                                   target="_blank" rel="noopener noreferrer" 
-                                   on:click={closeDropdown} class="dropdown-item-link">
-                                    ${amount}
-                                </a>
-                            {/each}
-                        </div>
-                    </div>
-                {/if}
-            </div>
-        </div>
+            <a
+              href="https://buymeacoffee.com/{bmacUsername}/10"
+              target="_blank"
+              rel="noopener"
+              on:click={closeDropdown}
+            >
+              <span class="amount">$10</span> Three Coffees
+            </a>
 
-        <ul class="nav-links-right d-none d-md-flex">
-            <li><a href="{base}/">Home</a></li>
-            <li><a href="{base}/#about">About</a></li>
-            <li><a href="{base}/#how-to-use">How to use</a></li>
-            <li><a href="{base}/#faq">FAQ</a></li>
-            <li><a href="{base}/blog" class="blog-pill">Blog</a></li>
-        </ul>
-    </nav>
+            <a
+              href="https://buymeacoffee.com/{bmacUsername}"
+              target="_blank"
+              rel="noopener"
+              on:click={closeDropdown}
+              class="custom-amount"
+            >
+              Custom Amount (BuyMeACoffee)
+            </a>
+
+            <a
+              href="bitcoin:{bitcoinAddress}?label=AxelBase&message=Thanks%20for%20the%20support!"
+              target="_blank"
+              rel="noopener"
+              on:click={closeDropdown}
+              class="custom-amount bitcoin-option"
+            >
+              Donate via Bitcoin
+            </a>
+          </div>
+        {/if}
+      </div>
+    </div>
+
+    <ul class="nav-links-right d-none d-md-flex">
+      <li><a href="{base}/">Home</a></li>
+      <li><a href="{base}/#about">About</a></li>
+      <li><a href="{base}/#how-to-use">How to use</a></li>
+      <li><a href="{base}/#faq">FAQ</a></li>
+      <li><a href="{base}/blog" class="blog-pill">Blog</a></li>
+    </ul>
+  </nav>
 </header>
 
 <main>
-    <slot />
+  <slot />
 </main>
 
 <footer class="fixed-footer">
-    <div class="container d-flex justify-content-between align-items-center h-100">
-        <p class="mb-0">&copy; {new Date().getFullYear()} AxelBase ETH Unit Converter</p>
-        <div class="footer-links">
-            <a href="{base}/privacy">Privacy</a>
-            <span class="mx-2">|</span>
-            <a href="{base}/terms">Terms</a>
-        </div>
+  <div class="container d-flex justify-content-between align-items-center h-100">
+    <p class="mb-0">© {currentYear} AxelBase ETH Unit Converter</p>
+    <div class="footer-links">
+      <a href="{base}/privacy">Privacy</a>
+      <span class="mx-2">|</span>
+      <a href="{base}/terms">Terms</a>
     </div>
+  </div>
 </footer>
 
 <style>
-    .custom-navbar {
-        position: fixed; top: 0; left: 0; right: 0;
-        background: rgba(255, 255, 255, 0.9);
-        backdrop-filter: blur(10px); z-index: 2000;
-        border-bottom: 2px solid #AEA04B22;
-    }
-    .brand-logo { width: 35px; height: 35px; border-radius: 8px; }
-    .brand-name { font-weight: 700; color: #333; font-size: 1.2rem; }
-    .nav-links-right { list-style: none; display: flex; gap: 2rem; margin: 0; padding: 0; align-items: center; }
-    .nav-links-right a { text-decoration: none; color: #666; font-weight: 500; transition: var(--transition); }
-    .nav-links-right a:hover { color: var(--primary-ochre); }
-    .blog-pill { background: var(--primary-ochre); color: white !important; padding: 4px 15px; border-radius: 20px; }
-    .bmac-button {
-        display: flex; align-items: center; gap: 8px;
-        background: #fdf6d8; border: 2px solid var(--primary-ochre);
-        padding: 5px 15px; border-radius: 50px;
-        color: var(--primary-ochre-dark); font-weight: 600; transition: var(--transition);
-    }
-    .bmac-button:hover { transform: scale(1.05) rotate(2deg); background: var(--primary-ochre); color: white; }
-    .coffee-icon { width: 18px; }
-    .bmac-dropdown {
-        position: absolute; top: 110%; left: 0; background: white;
-        box-shadow: 0 10px 25px rgba(0,0,0,0.1); border-radius: 15px;
-        padding: 10px; min-width: 150px; z-index: 100; border: 1px solid #eee;
-    }
-    .dropdown-item-link { display: block; padding: 8px 15px; text-decoration: none; color: #333; border-radius: 10px; }
-    .dropdown-item-link:hover { background: var(--primary-ochre); color: white; }
-    .fixed-footer { position: relative; bottom: 0; width: 100%; height: 60px; background: #333; color: white; z-index: 2000; }
-    .footer-links a { color: var(--primary-ochre-light); text-decoration: none; }
+  /* ── Keeping most of File 2 nav styles ── */
+  .custom-navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    z-index: 2000;
+    border-bottom: 2px solid #AEA04B22;
+  }
+
+  .brand-logo {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+  }
+
+  .brand-name {
+    font-weight: 700;
+    color: #333;
+    font-size: 1.25rem;
+  }
+
+  .nav-links-right {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+    margin: 0;
+    padding: 0;
+    align-items: center;
+  }
+
+  .nav-links-right a {
+    text-decoration: none;
+    color: #666;
+    font-weight: 500;
+    transition: var(--transition);
+  }
+
+  .nav-links-right a:hover {
+    color: var(--primary-ochre);
+  }
+
+  .blog-pill {
+    background: var(--primary-ochre);
+    color: white !important;
+    padding: 5px 16px;
+    border-radius: 20px;
+    font-size: 0.95rem;
+  }
+
+  /* ── Enhanced button & dropdown from File 1 adapted to ochre theme ── */
+  .bmac-button {
+    background: var(--primary-ochre);
+    color: white;
+    border: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(174, 160, 75, 0.25);
+  }
+
+  .bmac-button:hover {
+    background: var(--primary-ochre-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(174, 160, 75, 0.35);
+  }
+
+  .bmac-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 260px;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 12px 40px rgba(174, 160, 75, 0.22);
+    overflow: hidden;
+    border: 1px solid rgba(174, 160, 75, 0.15);
+    z-index: 1000;
+    padding: 6px 0;
+  }
+
+  .bmac-dropdown a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 22px;
+    color: #333;
+    text-decoration: none;
+    font-size: 0.98rem;
+    transition: all 0.2s ease;
+  }
+
+  .bmac-dropdown a:hover {
+    background: rgba(174, 160, 75, 0.12);
+    color: var(--primary-ochre-dark);
+    padding-left: 30px;
+  }
+
+  .bmac-dropdown .amount {
+    font-weight: 800;
+    color: var(--primary-ochre);
+    font-size: 1.15rem;
+  }
+
+  .bmac-dropdown .custom-amount {
+    font-weight: 700;
+    color: var(--primary-ochre-dark);
+    border-top: 1px solid #eee;
+    margin-top: 4px;
+    padding-top: 14px;
+    justify-content: center !important;
+    font-size: 1rem;
+  }
+
+  .bitcoin-option {
+    color: #f7931a !important;
+    font-weight: 700;
+  }
+
+  .bitcoin-option:hover {
+    background: rgba(247, 147, 26, 0.12) !important;
+    color: #e07c00 !important;
+  }
+
+  /* Footer (unchanged) */
+  .fixed-footer {
+    position: relative;
+    bottom: 0;
+    width: 100%;
+    height: 60px;
+    background: #333;
+    color: white;
+    z-index: 2000;
+  }
+
+  .footer-links a {
+    color: var(--primary-ochre-light);
+    text-decoration: none;
+  }
 </style>
